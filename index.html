@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PropManage AI — AI for Property Managers</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; background: #0a0a0a; color: #f5f5f5; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    .hero { padding: 100px 0 80px; text-align: center; background: radial-gradient(ellipse at top, #1f2937 0%, #0a0a0a 70%); }
+    .hero h1 { font-size: 3rem; font-weight: 700; margin-bottom: 20px; }
+    .hero h1 span { background: linear-gradient(135deg, #fbbf24, #d97706); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1.25rem; color: #9ca3af; max-width: 600px; margin: 0 auto 40px; }
+    .btn { padding: 16px 32px; font-size: 1rem; font-weight: 600; border-radius: 8px; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; display: inline-block; }
+    .btn-primary { background: linear-gradient(135deg, #fbbf24, #d97706); color: #000; }
+    .btn-secondary { background: #1f1f1f; color: #f5f5f5; border: 1px solid #333; }
+    .features, .pricing { padding: 80px 0; }
+    .section-title { text-align: center; margin-bottom: 60px; }
+    .section-title h2 { font-size: 2rem; margin-bottom: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+    .card { background: #111; border: 1px solid #222; border-radius: 12px; padding: 28px; }
+    .card:hover { border-color: #fbbf24; }
+    .card h3 { margin-bottom: 12px; }
+    .card p { color: #9ca3af; font-size: 0.95rem; }
+    .demo-section { padding: 60px 0; background: #0f0f0f; }
+    .demo-box { background: #111; border: 1px solid #222; border-radius: 16px; max-width: 450px; margin: 0 auto; overflow: hidden; }
+    .chat-header { background: linear-gradient(135deg, #fbbf24, #d97706); padding: 16px; display: flex; align-items: center; gap: 12px; }
+    .chat-avatar { width: 40px; height: 40px; background: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .chat-title { color: #000; font-weight: 600; }
+    .chat-subtitle { color: #78350f; font-size: 0.8rem; }
+    .chat-messages { padding: 20px; min-height: 180px; max-height: 180px; overflow-y: auto; background: #0a0a0a; }
+    .msg { margin-bottom: 16px; padding: 12px 16px; border-radius: 12px; max-width: 90%; font-size: 0.95rem; }
+    .msg-ai { background: #1a1a1a; border: 1px solid #333; margin-right: auto; }
+    .msg-user { background: linear-gradient(135deg, #fbbf24, #d97706); color: #000; margin-left: auto; }
+    .input-area { display: flex; gap: 10px; padding: 16px; background: #111; border-top: 1px solid #222; }
+    .chat-input { flex: 1; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 12px; color: #fff; font-size: 0.95rem; }
+    .chat-input:focus { outline: none; border-color: #fbbf24; }
+    .btn-send { background: linear-gradient(135deg, #fbbf24, #d97706); color: #000; padding: 12px 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; max-width: 800px; margin: 0 auto; }
+    .price-card { background: #111; border: 1px solid #222; border-radius: 12px; padding: 32px; text-align: center; }
+    .price-card.featured { border-color: #fbbf24; position: relative; }
+    .price-card.featured::before { content: "Most Popular"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #fbbf24; color: #000; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+    .price { font-size: 2.5rem; font-weight: 700; color: #fbbf24; }
+    .price span { font-size: 1rem; color: #666; }
+    .price-card ul { list-style: none; margin: 20px 0; text-align: left; }
+    .price-card li { padding: 8px 0; color: #9ca3af; font-size: 0.9rem; }
+    .price-card li::before { content: "✓"; color: #fbbf24; margin-right: 10px; }
+    .cta-section { padding: 100px 0; text-align: center; background: radial-gradient(ellipse at bottom, #1f2937 0%, #0a0a0a 70%); }
+    footer { padding: 40px 0; text-align: center; border-top: 1px solid #222; color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="container">
+      <h1>Your Property<br><span>AI Assistant</span></h1>
+      <p>AI that handles tenant requests, maintenance, and inquiries — 24/7.</p>
+      <div class="cta-group"><a href="#demo" class="btn btn-primary">Try the Demo</a><a href="#pricing" class="btn btn-secondary">View Pricing</a></div>
+    </div>
+  </section>
+  <section class="demo-section" id="demo">
+    <div class="container">
+      <div class="section-title"><h2>Try It Now</h2></div>
+      <div class="demo-box">
+        <div class="chat-header">
+          <div class="chat-avatar">🏢</div>
+          <div><div class="chat-title">PropManage AI</div><div class="chat-subtitle">Online now</div></div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg msg-ai">🏢 Hi! Property Management here.<br><br>How can I help?<br>• Maintenance request<br>• Rent payment<br>• Tenant question<br>• Apply for rental<div class="msg-time">Just now</div></div>
+        </div>
+        <div class="input-area">
+          <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+          <button class="btn-send" onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="features">
+    <div class="container">
+      <div class="section-title"><h2>What It Does</h2></div>
+      <div class="grid-3">
+        <div class="card"><h3>🔧 Maintenance</h3><p>Logs repair requests and prioritizes by urgency.</p></div>
+        <div class="card"><h3>💳 Rent Collection</h3><p>Sends payment reminders and tracks due dates.</p></div>
+        <div class="card"><h3>📝 Tenant Screening</h3><p>Qualifies applicants and runs background checks.</p></div>
+        <div class="card"><h3>🔔 Move-In/Out</h3><p>Automates checklists and documentation.</p></div>
+        <div class="card"><h3>📅 Viewings</h3><p>Schedules property showings for prospective tenants.</p></div>
+        <div class="card"><h3>📊 Dashboard</h3><p>Tracks all units, tenants, and maintenance in one place.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-title"><h2>Pricing</h2></div>
+      <div class="pricing-grid">
+        <div class="price-card"><h3>Starter</h3><div class="price">$99<span>/mo</span></div><ul><li>Up to 10 units</li><li>Basic support</li></ul><a href="#" class="btn btn-secondary">Get Started</a></div>
+        <div class="price-card featured"><h3>Professional</h3><div class="price">$199<span>/mo</span></div><ul><li>Up to 50 units</li><li>Maintenance tracking</li><li>Tenant screening</li></ul><a href="#" class="btn btn-primary">Start Free Trial</a></div>
+        <div class="price-card"><h3>Enterprise</h3><div class="price">$399<span>/mo</span></div><ul><li>Unlimited units</li><li>Everything</li><li>Dedicated support</li></ul><a href="#" class="btn btn-secondary">Contact Sales</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-section">
+    <div class="container"><h2>Never Miss a Tenant Request</h2><p>Every request handled = happier tenants.</p><a href="#demo" class="btn btn-primary">Try It Free</a></div>
+  </section>
+  <footer><div class="container"><p>© 2026 PropManage AI. AI for Property Managers.</p></div></footer>
+  <script>
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const responses = {
+      maintenance: ["I'll log that maintenance request for you. What's the issue and when did it start?", "For maintenance, I need: unit number, issue description, and urgency level. Let me know!"],
+      rent: ["Rent is due on the 1st. You can pay through our portal or set up autopay. Need help with either?"],
+      apply: ["Great! To apply, we need: ID, proof of income, and references. Want me to send the application link?"],
+      question: ["I can help with that! What's your unit number and I'll look into it.", "That's a great question. Let me find out for you."],
+      default: ["Got it! Tell me more about what you need."]
+    };
+    function detectIntent(text) {
+      const lower = text.toLowerCase();
+      if (lower.includes('maintenance') || lower.includes('repair') || lower.includes('fix') || lower.includes('broken')) return 'maintenance';
+      if (lower.includes('rent') || lower.includes('payment') || lower.includes('pay')) return 'rent';
+      if (lower.includes('apply') || lower.includes('application') || lower.includes('rent')) return 'apply';
+      if (lower.includes('question') || lower.includes('when') || lower.includes('how')) return 'question';
+      return 'default';
+    }
+    function addMessage(text, isAI = true) {
+      const div = document.createElement('div');
+      div.className = `msg ${isAI ? 'msg-ai' : 'msg-user'}`;
+      div.innerHTML = `${isAI ? '🏢 ' : ''}${text.replace(/\n/g, '<br>')}<div class="msg-time">Just now</div>`;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      addMessage(text, false);
+      chatInput.value = '';
+      setTimeout(() => { const intent = detectIntent(text); addMessage(responses[intent] || responses.default); }, 600);
+    }
+    function handleKeyPress(e) { if (e.key === 'Enter') sendMessage(); }
+  </script>
+</body>
+</html>
